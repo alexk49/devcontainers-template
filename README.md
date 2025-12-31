@@ -1,8 +1,10 @@
 # devcontainers template
 
-This contains a basic devcontainers template with neovim, python, and node installed that can be used with either [devpod](https://devpod.sh/) or the [devcontainers cli](https://containers.dev/).
+This contains a basic devcontainers template with neovim, python, and node installed that can be used with either [devpod](https://devpod.sh/) or the [devcontainers cli](https://containers.dev/) that can be used as an example when setting up devcontainers for a new project.
 
 Dotfiles are mounted into the container from local files in ~/dotfiles and set up with a script called ~/dotfiles/setup.sh.
+
+Basic system utilities are handled through the .devcontainers/Dockerfile and .devcontainer/devcontainers.json, and then this can be further customised by the .devcontainers/install.sh script.
 
 Basic fastapi boilerplate and requirements.txt file has been added just for testing as well. This can be run with:
 

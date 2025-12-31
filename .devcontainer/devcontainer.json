@@ -21,6 +21,8 @@
     "terminal.integrated.defaultProfile.linux": "bash"
   },
 
+  "forwardPorts": [8000],
+
   "features": {},
   "postCreateCommand": "bash .devcontainer/install.sh && bash /home/dev/dotfiles/setup.sh"
 }

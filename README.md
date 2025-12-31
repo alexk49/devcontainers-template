@@ -1,0 +1,100 @@
+# devcontainers template
+
+This contains a basic devcontainers template with neovim, python, and node installed that can be used with either [devpod](https://devpod.sh/) or the [devcontainers cli](https://containers.dev/).
+
+Dotfiles are mounted into the container from local files in ~/dotfiles and set up with a script called ~/dotfiles/setup.sh.
+
+Basic fastapi boilerplate and requirements.txt file has been added just for testing as well. This can be run with:
+
+```
+uvicorn app.app:app \
+  --host 0.0.0.0 \
+  --port 8000 \
+  --reload \
+  --log-level debug \
+  --access-log
+```
+
+The port 8000 is exposed in the container via the devcontainers.json so it is accessible via the host as well.
+
+The workspace folder is mounted on your local system so changes to the files within the container will also show locally but all installations and code runs within the container.
+
+## devcontainers cli workflow
+
+```
+# install cli through npm
+npm install @devcontainers/cli
+```
+
+```
+# start/build container
+devcontainers up --workspace-folder .
+```
+
+```
+# open terminal in container
+devcontainer exec --workspace-folder . bash
+```
+
+These can be stopped with usual docker commands:
+
+```
+# see running docker containers
+docker ps -a 
+```
+
+```
+# delete a container
+docker rm -f [name-of-container]
+```
+
+## devpod workflow
+
+Installation is based on OS and architecture, if on linux you'll want either:
+
+```
+# amd arch
+curl -L -o devpod "https://github.com/loft-sh/devpod/releases/latest/download/devpod-linux-amd64" && sudo install -c -m 0755 devpod /usr/local/bin && rm -f devpod
+
+# arm64 arch
+curl -L -o devpod "https://github.com/loft-sh/devpod/releases/latest/download/devpod-linux-arm64" && sudo install -c -m 0755 devpod /usr/local/bin && rm -f devpod
+```
+
+To check your computer's architecture on Linux, run:
+
+```
+uname -m
+```
+
+If it returns x86_64, you have an AMD (x64) architecture, while arm64 indicates an ARM architecture.
+
+Devpod works from same spec as the devcontainers.json, so same files can be used in .devcontainers folder.
+
+```
+# set up docker with devpod
+devpod provider add docker
+
+# set no ide, if you prefer dev directly in container through nvim
+devpod ide use none
+
+# build container
+devpod up .
+
+# rebuild
+devpod up . --recreate
+
+# completely reset
+devpod up . --reset
+
+# stop container
+devpod stop container-name
+
+# delete
+devpod delete container-name
+```
+
+This will build container with project name as your current directory. You can then start terminal session with:
+
+```
+ssh projectname.devpod
+```

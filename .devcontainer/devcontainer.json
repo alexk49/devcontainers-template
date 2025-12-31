@@ -1,0 +1,26 @@
+{
+  "name": "ubuntu-dev-container",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "dev",
+  "workspaceFolder": "/workspace",
+
+  "runArgs": [
+      "--name",
+      "ubuntu-dev-container"
+  ],
+
+  "mounts": [
+    "source=${env:HOME}/dotfiles,target=/home/dev/dotfiles,type=bind",
+    "type=volume,source=node_modules,target=/workspace/node_modules",
+    "type=volume,source=venv,target=/workspace/.venv"
+  ],
+
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash"
+  },
+
+  "features": {},
+  "postCreateCommand": "bash .devcontainer/install.sh && bash /home/dev/dotfiles/setup.sh"
+}

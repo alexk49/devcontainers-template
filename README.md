@@ -100,3 +100,26 @@ This will build container with project name as your current directory. You can t
 ```
 ssh projectname.devpod
 ```
+
+# Docker only
+
+You can create a devcontainer with just docker. This isn't fully comprehensive recreation but does give you a container you can use as a sandbox.
+
+Start container:
+
+```
+# set up container
+dockeronly/devc.sh
+```
+Separate install script is in .devcontainers folder to work with this. As well as /dockeronly/entry.sh and the more comprehensive dockeronly/Dockerfile
+
+```
+# start / stop container
+docker start container-name
+docker stop container-name
+```
+
+```
+# start terminal session inside container
+docker exec -it container-name bash
+```

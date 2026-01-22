@@ -4,7 +4,7 @@ ENV SHELL=/bin/bash
 ENV DEBIAN_FRONTEND=noninteractive
 ARG NVIM_VERSION=v0.11.5
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update -y && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     bash \
     curl \
     sudo \

@@ -11,13 +11,13 @@ Basic fastapi boilerplate and requirements.txt file has been added just for test
 ```
 uvicorn app.app:app \
   --host 0.0.0.0 \
-  --port 8000 \
+  --port 3000 \
   --reload \
   --log-level debug \
   --access-log
 ```
 
-The port 8000 is exposed in the container via the devcontainers.json so it is accessible via the host as well.
+The port 3000 is exposed in the container via the devcontainers.json so it is accessible via the host as well.
 
 The workspace folder is mounted on your local system so changes to the files within the container will also show locally but all installations and code runs within the container.
 
@@ -111,6 +111,7 @@ Start container:
 # set up container
 dockeronly/devc.sh
 ```
+
 Separate install script is in .devcontainers folder to work with this. As well as /dockeronly/entry.sh and the more comprehensive dockeronly/Dockerfile
 
 ```
@@ -122,4 +123,36 @@ docker stop container-name
 ```
 # start terminal session inside container
 docker exec -it container-name bash
+```
+
+```
+# destroy container
+docker rm -f container-name
+```
+
+# useful ssh stuff for remote connections
+
+If working remotely on a web application you may want to do port forwarding over ssh:
+
+```
+# assuming app is running on port 3000
+ssh -L 3000:localhost:3000 ssh_server
+```
+
+If you want to push commits directly from the container you might want to forward your ssh-agent as well:
+
+```
+# start ssh agent
+# should return an agent pid
+eval "$(ssh-agent)"
+# add key to ssh agent
+# change id_ed25519 to with your actual private key file
+# if it is different
+ssh-add ~/.ssh/id_ed25519
+
+# check key has been added
+ssh-add -L
+
+# start ssh session with forwarded keys
+ssh -A ssh_server
 ```
